@@ -1,0 +1,85 @@
+package it.polimi.ingsw.nemesi.rules;
+
+import it.polimi.ingsw.nemesi.actions.Action;
+import it.polimi.ingsw.nemesi.actions.BuildAction;
+import it.polimi.ingsw.nemesi.spot.Spot;
+import it.polimi.ingsw.nemesi.turn.Turn;
+
+import java.awt.*;
+import java.util.ArrayList;
+
+import static it.polimi.ingsw.nemesi.utilities.MapUtility.*;
+
+public class AtlasPower implements Power{
+    /**
+     * There are the standard rules, the same for every non power
+     */
+    private final StandardRules standardRules;
+
+    /**
+     * This is the constructor for the class that initialize the standard rules
+     */
+    public AtlasPower() {
+        this.standardRules = new StandardRules();
+    }
+
+    /**
+     * This method check if the movement is allowable
+     * @param map is the game map
+     * @param startPoint is the worker point
+     * @param endPoint is the destination point
+     * @param turn is the current turn
+     * @return the ArrayList of the action of the power, empty if the movement is not correct
+     */
+    @Override
+    public ArrayList<Action> movement(Spot[][] map, Point startPoint, Point endPoint, Turn turn) {
+        return standardRules.movement(map, startPoint, endPoint, turn);
+    }
+
+    /**
+     * This method check if a worker is in the position to win
+     * @param map is the game map
+     * @param point is the worker position
+     * @param turn is the current turn
+     * @return true if the player has win, otherwise false
+     */
+    @Override
+    public boolean victoryCondition(Spot[][] map, Point point, Turn turn) {
+        return standardRules.victoryCondition(map, point, turn);
+    }
+
+    /**
+     * This method check if the building action is allowable
+     * @param map is the game map
+     * @param builderPoint is the worker point
+     * @param buildingPoint is the point where to build
+     * @param turn is the current turn
+     * @param blockId is the ID of the block to build in that spot
+     * @return the ArrayList of the action of the power, empty if the building action is not correct
+     */
+    @Override
+    public ArrayList<Action> build(Spot[][] map, Point builderPoint, Point buildingPoint, Turn turn, int blockId) {
+        ArrayList<Action> possibleActions=new ArrayList<>();
+        if(moved(turn.getPhases()) && !alreadyBuild(turn.getPhases())) {
+            if(!isFree(getMapSpot(map, builderPoint))) {
+                //if im trying to build with the same workers which has previously moved
+                if (isItMyMovingBuilder(map, builderPoint, turn)) {
+                    //if the worker belongs to the player of the turn
+                    if (checkOwnership(map, builderPoint, turn)) {
+                        if (isDifferent(builderPoint, buildingPoint) && isAdjacent(builderPoint, buildingPoint)) {
+                            //Check if in the buildingPoint there isn't another worker and it isn't a dome
+                            if (isFree(getMapSpot(map, buildingPoint)) && !isDome(map, buildingPoint)) {
+                                if (blockId == (getHeight(getMapSpot(map, buildingPoint)) + 1) && blockId!=4) {
+                                    possibleActions.add(new BuildAction(buildingPoint, blockId, true, getWID(map, builderPoint)));
+                                }else if(blockId==4){
+                                    possibleActions.add(new BuildAction(buildingPoint, blockId, true, getWID(map, builderPoint)));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return possibleActions;
+    }
+}

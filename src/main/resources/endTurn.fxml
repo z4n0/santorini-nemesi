@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane fx:id="endturnStackPane" maxHeight="80.0" maxWidth="145.0" minHeight="80.0" minWidth="145.0" prefHeight="150.0" prefWidth="200.0" style="-fx-background-image: url('images/cm_btn_coral.png'); -fx-background-size: contain;" visible="false" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+   <children>
+      <Label style="-fx-font-family: LillyBelle; -fx-font-size: 24;" text="End Turn" textFill="WHITE" StackPane.alignment="TOP_CENTER">
+         <StackPane.margin>
+            <Insets top="10.0" />
+         </StackPane.margin></Label>
+      <Hyperlink fx:id="endButton" maxHeight="80.0" maxWidth="145.0" minHeight="80.0" minWidth="145.0" style="-fx-background-color: transparent; -fx-border-color: transparent;" />
+   </children>
+</StackPane>

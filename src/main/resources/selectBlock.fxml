@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="selectblockVBox" alignment="TOP_CENTER" maxHeight="255.0" maxWidth="116.0" minHeight="255.0" minWidth="116.0" prefHeight="400.0" prefWidth="600.0" visible="false" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+   <children>
+      <StackPane>
+         <children>
+            <ImageView fx:id="imageBlock4" fitHeight="75.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/bb4.png" />
+               </image>
+            </ImageView>
+            <Hyperlink fx:id="linkBlock4" alignment="BOTTOM_RIGHT" minHeight="40.0" minWidth="80.0" prefHeight="40.0" prefWidth="86.0" style="-fx-border-color: transparent; -fx-font-family: LillyBelle;" textFill="WHITE">
+               <padding>
+                  <Insets right="10.0" />
+               </padding></Hyperlink>
+         </children>
+      </StackPane>
+      <StackPane>
+         <children>
+            <ImageView fx:id="imageBlock3" fitHeight="75.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/bb3.png" />
+               </image>
+            </ImageView>
+            <Hyperlink fx:id="linkBlock3" alignment="BOTTOM_RIGHT" minHeight="60.0" minWidth="90.0" style="-fx-border-color: transparent; -fx-font-family: LillyBelle;" textFill="#000000cc">
+               <padding>
+                  <Insets right="10.0" />
+               </padding></Hyperlink>
+         </children>
+      </StackPane>
+      <StackPane>
+         <children>
+            <ImageView fx:id="imageBlock2" fitHeight="75.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/bb2.png" />
+               </image>
+            </ImageView>
+            <Hyperlink fx:id="linkBlock2" alignment="BOTTOM_RIGHT" minHeight="60.0" minWidth="100.0" style="-fx-border-color: transparent; -fx-font-family: LillyBelle;" textFill="#000000cc" />
+         </children>
+      </StackPane>
+      <StackPane>
+         <children>
+            <ImageView fx:id="imageBlock1" fitHeight="75.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/bb1.png" />
+               </image>
+            </ImageView>
+            <Hyperlink fx:id="linkBlock1" alignment="BOTTOM_RIGHT" minHeight="65.0" minWidth="100.0" style="-fx-border-color: transparent; -fx-font-family: LillyBelle;" textFill="#000000cc" />
+         </children>
+      </StackPane>
+   </children>
+</VBox>

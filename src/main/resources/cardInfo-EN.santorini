@@ -1,0 +1,14 @@
+1-Apollo-Your Move: Your Worker may move into an opponent Worker’s space by forcing their Worker to the space yours just vacated.
+2-Artemis-Your Move: Your Worker may move one additional time, but not back to its initial space.
+3-Athena-Opponent’s Turn: If one of your Workers moved up on your last turn, opponent Workers cannot move up this turn.
+4-Atlas-Your Build: Your Worker may build a dome at any level.
+5-Demeter-Your Build: Your Worker may build one additional time, but not on the same space.
+6-Hephaestus-Your Build: Your Worker may build one additional block (not dome) on top of your first block.
+8-Minotaur-Your Move: Your Worker may move into an opponent Worker’s space, if their Worker can be forced one space straight backwards to an unoccupied space at any level.
+9-Pan-Win Condition: You also win if your Worker moves down two or more levels.
+10-Prometheus-Your Turn: If your Worker does not move up, it may build both before and after moving.
+20-Hera-Opponent’s Turn: An opponent cannot win by moving into a perimeter space.
+21-Hestia-Your Build: Your Worker may build one additional time, but this cannot be on a perimeter space.
+22-Hypnus-Start of Opponent’s Turn: If one of your opponent’s Workers is higher than all of their others, it cannot move.
+29-Triton-Your Move: Each time your Worker moves into a perimeter space, it may immediately move again.
+30-Zeus-Your Build: Your Worker may build a block under itself.

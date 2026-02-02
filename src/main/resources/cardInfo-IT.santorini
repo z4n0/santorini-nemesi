@@ -1,0 +1,14 @@
+1-Apollo-Movimento: I tuoi Lavoratori possono muoversi in uno spazio occupato da un Lavoratore avversario spostandolo nello spazio appena lasciato libero.
+2-Artemis-Movimento: I tuoi Lavoratori possono muoversi una volta in più, ma non tornare nello spazio iniziale.
+3-Athena-Nel Turno Avversario: Se uno dei tuoi Lavoratori sale nel tuo turno, i Lavoratori dell’avversario non possono salire nel suo prossimo turno.
+4-Atlas-Costruire: I tuoi Lavoratori possono costruire una cupola su qualunque livello.
+5-Demeter-Costruire: I tuoi Lavortori possono costruire una volta in più, ma non nello stesso spazio.
+6-Hephaestus-Costruire: I tuoi Lavoratori possono costruire un blocco addizionale (non una cupola) sopra al primo costruito.
+8-Minotaur-Movimento: Il tuo Lavoratore può muoversi nello spazio di un Lavoratore dell’avversario se quel Lavoratore può essere spostato uno spazio non occupato di qualsiasi livello nella stessa direzione del movimento.
+9-Pan-Condizioni di Vittoria:Vinci anche se un tuo Lavoratore scende due o più livelli.
+10-Prometheus-Nel Tuo Turno: Se il tuo Lavoratore non sale, può costruire sia prima che dopo aver mosso.
+20-Hera-Nel Turno Avversario: Un avversario non può vincere muovendo in uno spazio perimetrale.
+21-Hestia-Costruire: Il tuo Lavoratore può costruire una volta in più ma non in uno spazio perimetrale.
+22-Hypnus-Inizio Turno Avversario: Se uno dei Lavoratori avversari è più in alto di tutti gli altri, quello non può muovere.
+29-Triton-Movimento:Ogni volta che il tuo Lavoratore muove in uno spazio perimetrale, puoi muoverlo immediatamente un’altra volta.
+30-Zeus-Costruire: Il tuo Lavoratore può costruire un blocco sotto di se.

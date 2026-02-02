@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane fx:id="undoStackPane" maxHeight="42.0" maxWidth="168.0" minHeight="42.0" minWidth="168.0" prefHeight="150.0" prefWidth="200.0" style="-fx-background-image: url('images/btn_blue.png'); -fx-background-size: contain;" visible="false" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+   <children>
+      <Label style="-fx-font-family: LillyBelle; -fx-font-size: 20;" text="Undo" textFill="WHITE" StackPane.alignment="TOP_CENTER" />
+      <Hyperlink fx:id="undoButton" maxHeight="60.0" maxWidth="240.0" minHeight="42.0" minWidth="168.0" style="-fx-background-color: transparent; -fx-border-color: transparent;" />
+   </children>
+</StackPane>

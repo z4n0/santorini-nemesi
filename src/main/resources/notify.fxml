@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<StackPane fx:id="notifyStackPane" maxHeight="75.0" maxWidth="620.0" minHeight="75.0" minWidth="620.0" style="-fx-background-image: url('images/notifyBackground.png'); -fx-background-repeat: no-repeat; -fx-background-size: contain; -fx-background-position: center;" visible="false" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+   <children>
+      <Label fx:id="notifyLabel" style="-fx-font-family: LillyBelle;" text="Message Here" textFill="WHITE" StackPane.alignment="TOP_CENTER">
+         <font>
+            <Font size="18.0" />
+         </font>
+         <StackPane.margin>
+            <Insets />
+         </StackPane.margin>
+      </Label>
+   </children>
+</StackPane>
