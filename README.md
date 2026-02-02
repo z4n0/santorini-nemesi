@@ -22,8 +22,117 @@ Networked implementation of the Santorini board game, built for the Software Eng
 ## Architecture
 - **Server core**: `Server` listens on port `30020`, spawns a `ServerThread` per client; `Fetcher` groups players into games; `Handler` coordinates game state via the `Controller`.
 - **Game logic**: `Game`, `Turn`, `Phase`, `Action` track state; `Controller` validates moves/builds against powers/limitations; `Executor` mutates state; `Undo` reverts the last phase.
-- **Powers & limitations**: `rules/*` implement `Power`; `cards/*` bind IDs to powers; `limitations/*` enforce temporary or permanent constraints.
-- **Client**: JavaFX front-end (`clientGUI/*`) consumes messages, renders the board from FXML layouts in `src/main/resources`.
+- **Powers & limitations**: `rules/*` implement `Power`; `cards/*` bind IDs to powers.
+
+### Class Diagram
+```mermaid
+classDiagram
+    %% Styling for better visuals
+    classDef controller fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef entity fill:#e1f5fe,stroke:#0277bd,stroke-width:2px;
+    classDef rule fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+
+    %% -------------------------
+    %% CORE CONTROLLER
+    %% -------------------------
+    class Controller {
+        -Executor executor
+        -Game currentGame
+        -Undo undo
+        +Controller()
+        +getCurrentGame() Game
+        +setCurrentGame(Game game)
+        +moveTo(String username, Point start, Point dest) boolean
+        +buildTo(Point point, int blockID) boolean
+        +HasWin(String username, Point builder) boolean
+        +endTurn()
+        +canDoaMovement(String username) boolean
+    }
+    class Controller:::controller
+
+    %% -------------------------
+    %% ENTITIES
+    %% -------------------------
+    class Player {
+        -String userID
+        -Card card
+        -ArrayList~Limitation~ limitations
+        -Point worker1
+        -Point worker2
+        +Player(String id, String username)
+        +setCard(int id)
+        +getters()
+    }
+    class Player:::entity
+
+    class Card {
+        +String name
+        +String description
+        +int id
+    }
+    class Card:::entity
+
+    %% -------------------------
+    %% RULES & LIMITATIONS
+    %% -------------------------
+    class StandardRule {
+        +movement(Spot[][] map, Point start, Point end, Turn turn) List~Action~
+        +victoryCondition(Spot[][] map, Point point, Turn turn) List~Action~
+        +build(Spot[][] map, Point builder, Point building, Turn turn) List~Action~
+    }
+    class StandardRule:::rule
+
+    class Limitation {
+        <<Interface>>
+        +movementLimit(Spot[][] map, Point start, Point end) boolean
+        +victoryLimit(Spot[][] map, Point point) boolean
+        +buildLimit(Spot[][] map, Point builder, Point building) boolean
+    }
+    class Limitation:::rule
+
+    class AthenaLimitation {
+        -boolean isPermanent
+        +movementLimit()
+        +victoryLimit()
+        +buildLimit()
+    }
+    class AthenaLimitation:::rule
+
+    class HeraLimitation {
+        -boolean isPermanent
+        +movementLimit()
+        +victoryLimit()
+        +buildLimit()
+    }
+    class HeraLimitation:::rule
+
+    class HypnusLimitation {
+        -boolean isPermanent
+        +movementLimit()
+        +victoryLimit()
+        +buildLimit()
+    }
+    class HypnusLimitation:::rule
+
+    %% -------------------------
+    %% RELATIONSHIPS
+    %% -------------------------
+    %% Controller Relations
+    Controller "1" --> "1" Game : manages
+    Controller --> Player : interacts with
+
+    %% Player Relations
+    Player "1" --> "1" Card : holds
+    Player "1" o-- "*" Limitation : subject to
+
+    %% Inheritance / Realization
+    AthenaLimitation --|> Limitation
+    HeraLimitation --|> Limitation
+    HypnusLimitation --|> Limitation
+
+    %% Formatting helpers
+    note for Limitation "Defines constraints\napplied to opponents"
+```
 
 ## Project layout
 ```
